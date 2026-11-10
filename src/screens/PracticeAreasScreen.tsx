@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import {
   OFFICIAL_EMAIL,
-  createGmailComposeUrl,
+  getSmartEmailLink,
+  openEmailClient,
   INQUIRY_TEMPLATES,
 } from '../utils/email';
 
@@ -68,8 +69,7 @@ export default function PracticeAreasScreen({
       `• Matter Brief: ${inquiryData.matterBrief}\n\n` +
       `Please confirm receipt. Thank you.`;
 
-    const composeUrl = createGmailComposeUrl(subject, message);
-    window.open(composeUrl, '_blank', 'noopener,noreferrer');
+    openEmailClient(subject, message);
   };
 
   return (
@@ -179,12 +179,10 @@ export default function PracticeAreasScreen({
               <div className="pt-2">
                 <a
                   className="inline-flex items-center gap-2 px-6 py-4 bg-[#b51c00] text-white font-label-md text-label-md uppercase tracking-wider shadow-sm hover:bg-[#313030] transition-colors duration-150 cursor-pointer"
-                  href={createGmailComposeUrl(
+                  {...getSmartEmailLink(
                     INQUIRY_TEMPLATES.corporate.subject,
                     INQUIRY_TEMPLATES.corporate.body
                   )}
-                  rel="noopener noreferrer"
-                  target="_blank"
                 >
                   <span className="material-symbols-outlined text-[18px]">mail</span>
                   <span>Enquire on Corporate Legal Services</span>
@@ -316,12 +314,10 @@ export default function PracticeAreasScreen({
               <div className="pt-2">
                 <a
                   className="inline-flex items-center gap-2 px-6 py-4 bg-[#b51c00] text-white font-label-md text-label-md uppercase tracking-wider shadow-sm hover:bg-[#313030] transition-colors duration-150 cursor-pointer"
-                  href={createGmailComposeUrl(
+                  {...getSmartEmailLink(
                     INQUIRY_TEMPLATES.transactions.subject,
                     INQUIRY_TEMPLATES.transactions.body
                   )}
-                  rel="noopener noreferrer"
-                  target="_blank"
                 >
                   <span className="material-symbols-outlined text-[18px]">mail</span>
                   <span>Enquire on Transactional Advisory</span>
@@ -490,12 +486,10 @@ export default function PracticeAreasScreen({
               <div className="pt-2">
                 <a
                   className="inline-flex items-center gap-2 px-6 py-4 bg-[#b51c00] text-white font-label-md text-label-md uppercase tracking-wider shadow-sm hover:bg-[#313030] transition-colors duration-150 cursor-pointer"
-                  href={createGmailComposeUrl(
+                  {...getSmartEmailLink(
                     INQUIRY_TEMPLATES.regulatory.subject,
                     INQUIRY_TEMPLATES.regulatory.body
                   )}
-                  rel="noopener noreferrer"
-                  target="_blank"
                 >
                   <span className="material-symbols-outlined text-[18px]">mail</span>
                   <span>Enquire on Regulatory Compliance</span>
@@ -612,12 +606,10 @@ export default function PracticeAreasScreen({
               <div className="pt-2">
                 <a
                   className="inline-flex items-center gap-2 px-6 py-4 bg-[#b51c00] text-white font-label-md text-label-md uppercase tracking-wider shadow-sm hover:bg-[#313030] transition-colors duration-150 cursor-pointer"
-                  href={createGmailComposeUrl(
+                  {...getSmartEmailLink(
                     INQUIRY_TEMPLATES.disputes.subject,
                     INQUIRY_TEMPLATES.disputes.body
                   )}
-                  rel="noopener noreferrer"
-                  target="_blank"
                 >
                   <span className="material-symbols-outlined text-[18px]">mail</span>
                   <span>Enquire on Dispute &amp; Risk Counsel</span>
@@ -837,12 +829,10 @@ export default function PracticeAreasScreen({
                   <span>
                     Official Inquiries:{' '}
                     <a
-                      href={createGmailComposeUrl(
+                      {...getSmartEmailLink(
                         INQUIRY_TEMPLATES.general.subject,
                         INQUIRY_TEMPLATES.general.body
                       )}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="hover:underline text-[#b51c00]"
                     >
                       <strong className="text-[#1b1b1b]">{OFFICIAL_EMAIL}</strong>

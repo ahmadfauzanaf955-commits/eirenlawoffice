@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavigationTab } from '../types';
-import { createGmailComposeUrl, INQUIRY_TEMPLATES } from '../utils/email';
+import { getSmartEmailLink, INQUIRY_TEMPLATES } from '../utils/email';
 
 interface AboutScreenProps {
   onNavigate: (tab: NavigationTab) => void;
@@ -400,12 +400,10 @@ export default function AboutScreen({
               <div className="pt-8 border-t border-[#eae7e7] mt-6 flex items-center justify-between">
                 <a
                   className="inline-flex items-center gap-2 text-[#b51c00] font-title-md text-title-md uppercase tracking-wider hover:text-[#1b1b1b] transition-colors"
-                  href={createGmailComposeUrl(
+                  {...getSmartEmailLink(
                     INQUIRY_TEMPLATES.krisna.subject,
                     INQUIRY_TEMPLATES.krisna.body
                   )}
-                  rel="noopener noreferrer"
-                  target="_blank"
                 >
                   <span>Consult Krisna</span>
                   <span className="material-symbols-outlined text-[18px]">arrow_right_alt</span>
@@ -473,12 +471,10 @@ export default function AboutScreen({
               <div className="pt-8 border-t border-[#eae7e7] mt-6 flex items-center justify-between">
                 <a
                   className="inline-flex items-center gap-2 text-[#b51c00] font-title-md text-title-md uppercase tracking-wider hover:text-[#1b1b1b] transition-colors"
-                  href={createGmailComposeUrl(
+                  {...getSmartEmailLink(
                     INQUIRY_TEMPLATES.asrifan.subject,
                     INQUIRY_TEMPLATES.asrifan.body
                   )}
-                  rel="noopener noreferrer"
-                  target="_blank"
                 >
                   <span>Consult Asrifan</span>
                   <span className="material-symbols-outlined text-[18px]">arrow_right_alt</span>
@@ -583,12 +579,10 @@ export default function AboutScreen({
             <div className="flex flex-wrap items-center gap-4">
               <a
                 className="inline-flex items-center gap-2 px-6 py-4 bg-[#b51c00] text-white font-title-md text-title-md uppercase tracking-wider hover:bg-[#e32500] transition-colors shadow-sm"
-                href={createGmailComposeUrl(
+                {...getSmartEmailLink(
                   'Partner Consultation Inquiry — Eiren Law Office',
                   'Hello Eiren Law Office,\n\nI would like to schedule a consultation with your partners.\n\nPlease let me know your availability for an initial discussion.\n\nThank you.'
                 )}
-                rel="noopener noreferrer"
-                target="_blank"
               >
                 <span className="material-symbols-outlined text-[20px]">mail</span>
                 <span>Email Our Partners</span>

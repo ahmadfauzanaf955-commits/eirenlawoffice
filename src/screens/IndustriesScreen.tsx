@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { createGmailComposeUrl } from '../utils/email';
+import { getSmartEmailLink } from '../utils/email';
 
 interface IndustriesScreenProps {
   onOpenConsultation: (defaultDomain?: string) => void;
@@ -229,12 +229,10 @@ export default function IndustriesScreen({
               <div className="pt-4 flex flex-wrap items-center gap-4">
                 <a
                   className="px-6 py-3.5 bg-[#b51c00] text-white font-label-md text-label-md uppercase tracking-wider hover:bg-[#313030] transition-colors shadow-sm inline-flex items-center gap-2"
-                  href={createGmailComposeUrl(
+                  {...getSmartEmailLink(
                     `Industry Advisory Inquiry — ${currentSectorData.title}`,
                     `Hello Eiren Law Office,\n\nI would like to consult regarding legal counsel in ${currentSectorData.title}.\n\nPlease let me know the appropriate next steps for an initial discussion.\n\nThank you.`
                   )}
-                  rel="noopener noreferrer"
-                  target="_blank"
                 >
                   <span className="material-symbols-outlined text-[18px]">mail</span>
                   <span>Consult in this Sector</span>

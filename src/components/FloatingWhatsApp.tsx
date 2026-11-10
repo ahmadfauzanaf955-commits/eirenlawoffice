@@ -1,8 +1,8 @@
 import React from 'react';
-import { createGmailComposeUrl, INQUIRY_TEMPLATES } from '../utils/email';
+import { getSmartEmailLink, INQUIRY_TEMPLATES } from '../utils/email';
 
 export default function FloatingWhatsApp() {
-  const composeUrl = createGmailComposeUrl(
+  const emailLink = getSmartEmailLink(
     INQUIRY_TEMPLATES.general.subject,
     INQUIRY_TEMPLATES.general.body
   );
@@ -15,9 +15,7 @@ export default function FloatingWhatsApp() {
       <a
         aria-label="Draft official legal inquiry to Eiren Law Office via Gmail"
         className="flex items-center justify-center w-14 h-14 bg-[#b51c00] text-white shadow-[0_2px_12px_rgba(181,28,0,0.35)] hover:bg-[#313030] transition-colors duration-150 rounded-none cursor-pointer group-hover:scale-105 transition-transform"
-        href={composeUrl}
-        rel="noopener noreferrer"
-        target="_blank"
+        {...emailLink}
       >
         <span className="material-symbols-outlined text-[28px]">mail</span>
       </a>

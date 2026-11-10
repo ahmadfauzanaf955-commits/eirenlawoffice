@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  createGmailComposeUrl,
+  openEmailClient,
   createMailtoUrl,
 } from '../utils/email';
 
@@ -42,8 +42,7 @@ export default function ConsultationModal({
   const handleEmailDispatch = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const { subject, body } = getInquiryContent();
-    const gmailUrl = createGmailComposeUrl(subject, body);
-    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    openEmailClient(subject, body);
     onClose();
   };
 

@@ -3,7 +3,7 @@ import { NavigationTab } from '../types';
 import EirenLogo from './EirenLogo';
 import {
   OFFICIAL_EMAIL,
-  createGmailComposeUrl,
+  getSmartEmailLink,
   INQUIRY_TEMPLATES,
 } from '../utils/email';
 
@@ -120,12 +120,10 @@ export default function Footer({ onNavigate, onOpenLegalModal }: FooterProps) {
                 </span>
                 <a
                   className="mt-1 block text-[#b51c00] hover:text-[#1b1b1b] transition-colors font-bold"
-                  href={createGmailComposeUrl(
+                  {...getSmartEmailLink(
                     INQUIRY_TEMPLATES.general.subject,
                     INQUIRY_TEMPLATES.general.body
                   )}
-                  target="_blank"
-                  rel="noopener noreferrer"
                 >
                   {OFFICIAL_EMAIL}
                 </a>
@@ -157,16 +155,6 @@ export default function Footer({ onNavigate, onOpenLegalModal }: FooterProps) {
               className="hover:text-[#1b1b1b] transition-colors cursor-pointer uppercase"
             >
               Terms of Engagement
-            </button>
-            <span className="text-[#d8d5d4]">•</span>
-            <button
-              onClick={() => {
-                window.location.hash = 'admin';
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="hover:text-[#b51c00] transition-colors cursor-pointer uppercase text-[10px] text-[#8c8c8c]"
-            >
-              Editorial CMS
             </button>
           </div>
         </div>

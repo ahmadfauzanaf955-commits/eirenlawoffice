@@ -30,28 +30,61 @@ export default function App() {
     null
   );
 
-  // Sync hash routing on mount and hashchange
+  // Sync routing on mount, hashchange, and popstate
   useEffect(() => {
-    const handleHash = () => {
+    const handleRouting = () => {
+      const pathname = window.location.pathname.replace(/\/+$/, '');
       const rawHash = window.location.hash.replace(/^#\/?/, '').trim();
 
-      // Admin routes
-      if (rawHash === 'admin') {
-        setAdminView(getAdminToken() ? 'dashboard' : 'login');
+      // Check if current URL is under dedicated admin route (/admin/eiren or hash variants)
+      const isAdminPath = pathname === '/admin/eiren' || pathname.startsWith('/admin/eiren/');
+      const isAdminHash =
+        rawHash === 'admin/eiren' ||
+        rawHash.startsWith('admin/eiren/') ||
+        rawHash === 'admin' ||
+        rawHash.startsWith('admin/');
+
+      const isAdminRoute = isAdminPath || isAdminHash;
+
+      // Admin routes handling
+      if (isAdminRoute) {
         setSelectedArticleSlug(null);
-        return;
-      }
-      if (rawHash === 'admin/new' || rawHash === 'admin/articles/new') {
-        setAdminView(getAdminToken() ? 'editor' : 'login');
+
+        // Security check: If unauthenticated, always display the login screen
+        const token = getAdminToken();
+        if (!token) {
+          setAdminView('login');
+          setEditingArticleId(null);
+          return;
+        }
+
+        // Authenticated admin routing: Check for editor (new or edit) or dashboard
+        if (
+          rawHash === 'new' ||
+          rawHash === 'articles/new' ||
+          rawHash === 'admin/new' ||
+          rawHash === 'admin/eiren/new' ||
+          pathname === '/admin/eiren/new' ||
+          pathname === '/admin/eiren/articles/new'
+        ) {
+          setAdminView('editor');
+          setEditingArticleId(null);
+          return;
+        }
+
+        const editMatch =
+          rawHash.match(/^(?:admin\/eiren\/|admin\/)?(?:articles\/|edit\/)([\w-]+)/) ||
+          pathname.match(/^\/admin\/eiren\/(?:articles\/|edit\/)([\w-]+)/);
+
+        if (editMatch && editMatch[1]) {
+          setAdminView('editor');
+          setEditingArticleId(editMatch[1]);
+          return;
+        }
+
+        // Default authenticated view on /admin/eiren is the Dashboard
+        setAdminView('dashboard');
         setEditingArticleId(null);
-        setSelectedArticleSlug(null);
-        return;
-      }
-      if (rawHash.startsWith('admin/articles/') || rawHash.startsWith('admin/edit/')) {
-        const id = rawHash.replace(/^(admin\/articles\/|admin\/edit\/)/, '').trim();
-        setAdminView(getAdminToken() ? 'editor' : 'login');
-        setEditingArticleId(id || null);
-        setSelectedArticleSlug(null);
         return;
       }
 
@@ -83,24 +116,33 @@ export default function App() {
       }
     };
 
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
+    handleRouting();
+    window.addEventListener('hashchange', handleRouting);
+    window.addEventListener('popstate', handleRouting);
+    return () => {
+      window.removeEventListener('hashchange', handleRouting);
+      window.removeEventListener('popstate', handleRouting);
+    };
   }, []);
 
   const handleNavigate = (tab: NavigationTab) => {
     setAdminView(null);
+    setEditingArticleId(null);
     setSelectedArticleSlug(null);
     setCurrentTab(tab);
-    window.location.hash = tab === 'home' ? '' : tab;
+    const targetUrl = tab === 'home' ? '/' : `/#${tab}`;
+    if (window.location.pathname !== '/' || window.location.hash !== (tab === 'home' ? '' : `#${tab}`)) {
+      window.history.pushState(null, '', targetUrl);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectArticle = (article: Article) => {
     setAdminView(null);
+    setEditingArticleId(null);
     setCurrentTab('insights');
     setSelectedArticleSlug(article.slug);
-    window.location.hash = `insights/${article.slug}`;
+    window.history.pushState(null, '', `/#insights/${article.slug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -115,7 +157,9 @@ export default function App() {
       <AdminLoginScreen
         onLoginSuccess={() => {
           setAdminView('dashboard');
-          window.location.hash = 'admin';
+          if (window.location.pathname !== '/admin/eiren') {
+            window.history.pushState(null, '', '/admin/eiren');
+          }
         }}
         onBackToSite={() => handleNavigate('home')}
       />
@@ -129,12 +173,12 @@ export default function App() {
         onSaveSuccess={() => {
           setAdminView('dashboard');
           setEditingArticleId(null);
-          window.location.hash = 'admin';
+          window.history.pushState(null, '', '/admin/eiren');
         }}
         onCancel={() => {
           setAdminView('dashboard');
           setEditingArticleId(null);
-          window.location.hash = 'admin';
+          window.history.pushState(null, '', '/admin/eiren');
         }}
       />
     );
@@ -146,17 +190,17 @@ export default function App() {
         onCreateNew={() => {
           setAdminView('editor');
           setEditingArticleId(null);
-          window.location.hash = 'admin/articles/new';
+          window.history.pushState(null, '', '/admin/eiren#new');
         }}
         onEditArticle={(id) => {
           setAdminView('editor');
           setEditingArticleId(id);
-          window.location.hash = `admin/articles/${id}`;
+          window.history.pushState(null, '', `/admin/eiren#edit/${id}`);
         }}
         onLogout={() => {
           clearAdminAuth();
           setAdminView('login');
-          window.location.hash = 'admin';
+          window.history.pushState(null, '', '/admin/eiren');
         }}
         onViewPublicSite={() => handleNavigate('insights')}
       />
@@ -180,7 +224,7 @@ export default function App() {
             slug={selectedArticleSlug}
             onBackToInsights={() => {
               setSelectedArticleSlug(null);
-              window.location.hash = 'insights';
+              window.history.pushState(null, '', '/#insights');
             }}
             onSelectArticle={handleSelectArticle}
             onOpenConsultation={handleOpenConsultation}

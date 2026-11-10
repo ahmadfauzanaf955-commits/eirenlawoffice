@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import {
   OFFICIAL_EMAIL,
-  createGmailComposeUrl,
+  getSmartEmailLink,
+  openEmailClient,
   createMailtoUrl,
   INQUIRY_TEMPLATES,
 } from '../utils/email';
 
 const EMAIL_SUBJECT = INQUIRY_TEMPLATES.general.subject;
 const EMAIL_BODY = INQUIRY_TEMPLATES.general.body;
-const GMAIL_COMPOSE_URL = createGmailComposeUrl(EMAIL_SUBJECT, EMAIL_BODY);
-const FALLBACK_MAILTO_URL = createMailtoUrl(EMAIL_SUBJECT);
+const FALLBACK_MAILTO_URL = createMailtoUrl(EMAIL_SUBJECT, EMAIL_BODY);
 
 export default function ContactScreen() {
   const [clientName, setClientName] = useState('');
@@ -53,8 +53,7 @@ export default function ContactScreen() {
 
     message += `\nPlease confirm next steps and availability. Thank you.`;
 
-    const composeUrl = createGmailComposeUrl(subject, message);
-    window.open(composeUrl, '_blank', 'noopener,noreferrer');
+    openEmailClient(subject, message);
   };
 
   const scrollToInquiry = () => {
@@ -93,9 +92,7 @@ export default function ContactScreen() {
               <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <a
                   className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-[#b51c00] text-white font-title-md text-title-md uppercase tracking-wider hover:bg-[#313030] transition-all shadow-sm cursor-pointer"
-                  href={GMAIL_COMPOSE_URL}
-                  rel="noopener noreferrer"
-                  target="_blank"
+                  {...getSmartEmailLink(EMAIL_SUBJECT, EMAIL_BODY)}
                 >
                   <span className="material-symbols-outlined text-[24px]">mail</span>
                   <span>Draft Official Email</span>
@@ -426,11 +423,9 @@ export default function ContactScreen() {
               </span>
               <h3 className="font-headline-sm text-headline-sm text-[#1b1b1b] mb-2 font-bold break-words text-lg">
                 <a
-                  href={GMAIL_COMPOSE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...getSmartEmailLink(EMAIL_SUBJECT, EMAIL_BODY)}
                   className="hover:text-[#b51c00] transition-colors focus:outline-none focus:underline"
-                  title="Open pre-filled draft in Gmail"
+                  title="Contact via Email"
                 >
                   {OFFICIAL_EMAIL}
                 </a>
@@ -442,10 +437,8 @@ export default function ContactScreen() {
               <div className="pt-2 border-t border-[#eae7e7] flex items-center justify-between gap-2 flex-wrap">
                 <a
                   className="inline-flex items-center gap-1 font-title-md text-title-md text-[#b51c00] uppercase hover:text-[#1b1b1b] transition-colors text-xs font-bold cursor-pointer"
-                  href={GMAIL_COMPOSE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="Open pre-filled draft in Gmail"
+                  {...getSmartEmailLink(EMAIL_SUBJECT, EMAIL_BODY)}
+                  title="Draft Official Email"
                 >
                   <span>Draft Official Email</span>
                   <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
@@ -622,12 +615,10 @@ export default function ContactScreen() {
               <div className="pt-2">
                 <a
                   className="inline-flex items-center gap-2 px-5 py-3 bg-[#313030] text-white font-label-md text-label-md uppercase tracking-wider hover:bg-[#b51c00] transition-colors text-xs"
-                  href={createGmailComposeUrl(
+                  {...getSmartEmailLink(
                     'Practice Management & Client Intake Inquiry — Eiren Law Office',
                     'Hello Eiren Law Office,\n\nI would like to inquire with your Practice Manager regarding client intake parameters and engagement standards.\n\nThank you.'
                   )}
-                  rel="noopener noreferrer"
-                  target="_blank"
                 >
                   <span className="material-symbols-outlined text-[18px]">mail</span>
                   <span>Inquire with Practice Manager</span>

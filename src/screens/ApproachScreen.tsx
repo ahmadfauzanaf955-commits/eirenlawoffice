@@ -1,5 +1,5 @@
 import React from 'react';
-import { createGmailComposeUrl } from '../utils/email';
+import { getSmartEmailLink } from '../utils/email';
 
 interface ApproachScreenProps {
   onOpenConsultation: (defaultDomain?: string) => void;
@@ -238,12 +238,10 @@ export default function ApproachScreen({ onOpenConsultation }: ApproachScreenPro
           <div className="pt-2">
             <a
               className="inline-flex items-center gap-2 px-8 py-4 bg-[#b51c00] text-white font-title-md text-title-md uppercase tracking-wider hover:bg-[#313030] transition-colors shadow-sm"
-              href={createGmailComposeUrl(
+              {...getSmartEmailLink(
                 'Engagement & Counsel Scope Inquiry — Eiren Law Office',
                 'Hello Eiren Law Office,\n\nI would like to discuss engagement terms and counsel scope.\n\nPlease let me know the appropriate next steps.\n\nThank you.'
               )}
-              rel="noopener noreferrer"
-              target="_blank"
             >
               <span className="material-symbols-outlined text-[20px]">mail</span>
               <span>Inquire via Email</span>

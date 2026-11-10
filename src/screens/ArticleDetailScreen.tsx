@@ -3,7 +3,7 @@ import { Article } from '../types';
 import { articleService } from '../services/articleService';
 import MarkdownRenderer from '../components/MarkdownRenderer';
 import ArticleCard from '../components/ArticleCard';
-import { createGmailComposeUrl } from '../utils/email';
+import { getSmartEmailLink } from '../utils/email';
 
 interface ArticleDetailScreenProps {
   slug: string;
@@ -93,7 +93,6 @@ export default function ArticleDetailScreen({
   // Pre-filled Email inquiry message incorporating article title
   const emailSubject = `Legal Inquiry: ${article.title} — Eiren Law Office`;
   const emailBody = `Hello Eiren Law Office,\n\nI have read an article on your website and would like to enquire about your legal services.\n\nArticle: ${article.title}\nCategory: ${article.category}\n\nCould you please let me know the appropriate next steps?\n\nThank you.`;
-  const composeUrl = createGmailComposeUrl(emailSubject, emailBody);
 
   const formattedDate = new Date(article.publishedAt || article.createdAt).toLocaleDateString(
     'en-GB',
@@ -226,9 +225,7 @@ export default function ArticleDetailScreen({
 
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href={composeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...getSmartEmailLink(emailSubject, emailBody)}
                 className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#b51c00] text-white font-title-md text-xs uppercase tracking-wider hover:bg-[#313030] transition-colors duration-150 cursor-pointer shadow-sm group"
               >
                 <span className="material-symbols-outlined text-[18px]">mail</span>

@@ -2,7 +2,7 @@ import React from 'react';
 import { NavigationTab } from '../types';
 import {
   OFFICIAL_EMAIL,
-  createGmailComposeUrl,
+  getSmartEmailLink,
   INQUIRY_TEMPLATES,
 } from '../utils/email';
 
@@ -56,12 +56,10 @@ export default function HomeScreen({
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   className="inline-flex items-center justify-center px-6 py-4 bg-[#b51c00] text-white font-title-md text-title-md uppercase tracking-wider shadow-sm hover:bg-[#313030] transition-colors duration-150 group cursor-pointer"
-                  href={createGmailComposeUrl(
+                  {...getSmartEmailLink(
                     INQUIRY_TEMPLATES.general.subject,
                     INQUIRY_TEMPLATES.general.body
                   )}
-                  rel="noopener noreferrer"
-                  target="_blank"
                 >
                   <span>Discuss Your Legal Needs</span>
                   <span className="material-symbols-outlined ml-2 text-[20px] group-hover:translate-x-1 transition-transform">
@@ -238,12 +236,10 @@ export default function HomeScreen({
               </div>
               <a
                 className="mt-4 w-full py-3 bg-[#f0eded] hover:bg-[#b51c00] hover:text-white text-[#1b1b1b] font-label-md text-label-md uppercase tracking-wider flex items-center justify-center gap-1 transition-colors duration-150 cursor-pointer"
-                href={createGmailComposeUrl(
+                {...getSmartEmailLink(
                   INQUIRY_TEMPLATES.corporate.subject,
                   INQUIRY_TEMPLATES.corporate.body
                 )}
-                rel="noopener noreferrer"
-                target="_blank"
               >
                 <span>Consult on Corporate</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_outward</span>
@@ -291,12 +287,10 @@ export default function HomeScreen({
               </div>
               <a
                 className="mt-4 w-full py-3 bg-[#f0eded] hover:bg-[#b51c00] hover:text-white text-[#1b1b1b] font-label-md text-label-md uppercase tracking-wider flex items-center justify-center gap-1 transition-colors duration-150 cursor-pointer"
-                href={createGmailComposeUrl(
+                {...getSmartEmailLink(
                   INQUIRY_TEMPLATES.transactions.subject,
                   INQUIRY_TEMPLATES.transactions.body
                 )}
-                rel="noopener noreferrer"
-                target="_blank"
               >
                 <span>Consult on Deals</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_outward</span>
@@ -344,12 +338,10 @@ export default function HomeScreen({
               </div>
               <a
                 className="mt-4 w-full py-3 bg-[#f0eded] hover:bg-[#b51c00] hover:text-white text-[#1b1b1b] font-label-md text-label-md uppercase tracking-wider flex items-center justify-center gap-1 transition-colors duration-150 cursor-pointer"
-                href={createGmailComposeUrl(
+                {...getSmartEmailLink(
                   INQUIRY_TEMPLATES.regulatory.subject,
                   INQUIRY_TEMPLATES.regulatory.body
                 )}
-                rel="noopener noreferrer"
-                target="_blank"
               >
                 <span>Consult on Compliance</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_outward</span>
@@ -397,12 +389,10 @@ export default function HomeScreen({
               </div>
               <a
                 className="mt-4 w-full py-3 bg-[#f0eded] hover:bg-[#b51c00] hover:text-white text-[#1b1b1b] font-label-md text-label-md uppercase tracking-wider flex items-center justify-center gap-1 transition-colors duration-150 cursor-pointer"
-                href={createGmailComposeUrl(
+                {...getSmartEmailLink(
                   INQUIRY_TEMPLATES.disputes.subject,
                   INQUIRY_TEMPLATES.disputes.body
                 )}
-                rel="noopener noreferrer"
-                target="_blank"
               >
                 <span>Consult on Disputes</span>
                 <span className="material-symbols-outlined text-[16px]">arrow_outward</span>
@@ -498,12 +488,10 @@ export default function HomeScreen({
               <div className="pt-8">
                 <a
                   className="inline-flex items-center gap-2 text-[#b51c00] font-title-md text-title-md uppercase tracking-wider hover:text-[#1b1b1b] transition-colors"
-                  href={createGmailComposeUrl(
+                  {...getSmartEmailLink(
                     INQUIRY_TEMPLATES.krisna.subject,
                     INQUIRY_TEMPLATES.krisna.body
                   )}
-                  rel="noopener noreferrer"
-                  target="_blank"
                 >
                   <span>Connect with Krisna</span>
                   <span className="material-symbols-outlined text-[18px]">arrow_right_alt</span>
@@ -578,12 +566,10 @@ export default function HomeScreen({
               <div className="pt-8">
                 <a
                   className="inline-flex items-center gap-2 text-[#b51c00] font-title-md text-title-md uppercase tracking-wider hover:text-[#1b1b1b] transition-colors"
-                  href={createGmailComposeUrl(
+                  {...getSmartEmailLink(
                     INQUIRY_TEMPLATES.asrifan.subject,
                     INQUIRY_TEMPLATES.asrifan.body
                   )}
-                  rel="noopener noreferrer"
-                  target="_blank"
                 >
                   <span>Connect with Hawin</span>
                   <span className="material-symbols-outlined text-[18px]">arrow_right_alt</span>
@@ -936,12 +922,10 @@ export default function HomeScreen({
                 <div className="pt-2 flex flex-wrap items-center gap-4">
                   <a
                     className="inline-flex items-center justify-center px-6 py-4 bg-[#b51c00] text-white font-title-md text-title-md uppercase tracking-wider hover:bg-[#313030] transition-colors duration-150 cursor-pointer shadow-sm"
-                    href={createGmailComposeUrl(
+                    {...getSmartEmailLink(
                       INQUIRY_TEMPLATES.general.subject,
                       INQUIRY_TEMPLATES.general.body
                     )}
-                    rel="noopener noreferrer"
-                    target="_blank"
                   >
                     <span className="material-symbols-outlined mr-2 text-[20px]">mail</span>
                     <span>Initiate Consultation via Email</span>
@@ -973,12 +957,10 @@ export default function HomeScreen({
                     </span>
                     <a
                       className="text-[#b51c00] font-bold hover:underline"
-                      href={createGmailComposeUrl(
+                      {...getSmartEmailLink(
                         INQUIRY_TEMPLATES.general.subject,
                         INQUIRY_TEMPLATES.general.body
                       )}
-                      target="_blank"
-                      rel="noopener noreferrer"
                     >
                       {OFFICIAL_EMAIL}
                     </a>
