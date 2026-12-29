@@ -17,6 +17,7 @@ import AdminLoginScreen from './screens/admin/AdminLoginScreen';
 import AdminDashboardScreen from './screens/admin/AdminDashboardScreen';
 import AdminArticleEditorScreen from './screens/admin/AdminArticleEditorScreen';
 import { getAdminToken, clearAdminAuth } from './services/articleService';
+import { applyPageSeo, TAB_SEO_META } from './utils/seo';
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<NavigationTab>('home');
@@ -88,14 +89,27 @@ export default function App() {
         return;
       }
 
-      // Public site routes
+      // Public site routes — support clean SEO paths (/about-us, /insights/:slug)
+      // and gracefully normalize legacy hash URLs (/#about-us, /#insights/:slug)
       setAdminView(null);
       setEditingArticleId(null);
 
-      if (rawHash.startsWith('insights/')) {
-        const slug = rawHash.replace('insights/', '').trim();
+      const cleanPathSegment = pathname.replace(/^\/+/, '').trim();
+
+      if (cleanPathSegment.startsWith('insights/')) {
+        const slug = decodeURIComponent(cleanPathSegment.replace('insights/', '').trim());
         setCurrentTab('insights');
         setSelectedArticleSlug(slug || null);
+        return;
+      }
+
+      if (rawHash.startsWith('insights/')) {
+        const slug = decodeURIComponent(rawHash.replace('insights/', '').trim());
+        setCurrentTab('insights');
+        setSelectedArticleSlug(slug || null);
+        if (slug) {
+          window.history.replaceState(null, '', `/insights/${encodeURIComponent(slug)}`);
+        }
         return;
       }
 
@@ -109,8 +123,13 @@ export default function App() {
         'insights',
         'contact',
       ];
-      if (validTabs.includes(rawHash as NavigationTab)) {
-        setCurrentTab(rawHash as NavigationTab);
+
+      if (validTabs.includes(cleanPathSegment as NavigationTab)) {
+        setCurrentTab(cleanPathSegment as NavigationTab);
+      } else if (validTabs.includes(rawHash as NavigationTab)) {
+        const tab = rawHash as NavigationTab;
+        setCurrentTab(tab);
+        window.history.replaceState(null, '', tab === 'home' ? '/' : `/${tab}`);
       } else {
         setCurrentTab('home');
       }
@@ -125,13 +144,33 @@ export default function App() {
     };
   }, []);
 
+  // Sync dynamic SEO meta tags per route
+  useEffect(() => {
+    if (adminView) {
+      applyPageSeo({
+        title: 'CMS Administration | Eiren Law Office',
+        description: 'Authorized Eiren Law Office publishing portal.',
+        path: '/admin/eiren',
+        robots: 'noindex, nofollow',
+      });
+      return;
+    }
+
+    // ArticleDetailScreen manages its own article-specific SEO & JSON-LD
+    if (currentTab === 'insights' && selectedArticleSlug) {
+      return;
+    }
+
+    applyPageSeo(TAB_SEO_META[currentTab]);
+  }, [currentTab, selectedArticleSlug, adminView]);
+
   const handleNavigate = (tab: NavigationTab) => {
     setAdminView(null);
     setEditingArticleId(null);
     setSelectedArticleSlug(null);
     setCurrentTab(tab);
-    const targetUrl = tab === 'home' ? '/' : `/#${tab}`;
-    if (window.location.pathname !== '/' || window.location.hash !== (tab === 'home' ? '' : `#${tab}`)) {
+    const targetUrl = tab === 'home' ? '/' : `/${tab}`;
+    if (window.location.pathname !== targetUrl || window.location.hash) {
       window.history.pushState(null, '', targetUrl);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -142,7 +181,7 @@ export default function App() {
     setEditingArticleId(null);
     setCurrentTab('insights');
     setSelectedArticleSlug(article.slug);
-    window.history.pushState(null, '', `/#insights/${article.slug}`);
+    window.history.pushState(null, '', `/insights/${encodeURIComponent(article.slug)}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -224,7 +263,7 @@ export default function App() {
             slug={selectedArticleSlug}
             onBackToInsights={() => {
               setSelectedArticleSlug(null);
-              window.history.pushState(null, '', '/#insights');
+              window.history.pushState(null, '', '/insights');
             }}
             onSelectArticle={handleSelectArticle}
             onOpenConsultation={handleOpenConsultation}

@@ -4,6 +4,7 @@ import { articleService } from '../services/articleService';
 import MarkdownRenderer from '../components/MarkdownRenderer';
 import ArticleCard from '../components/ArticleCard';
 import { getSmartEmailLink } from '../utils/email';
+import { applyArticleSeo } from '../utils/seo';
 
 interface ArticleDetailScreenProps {
   slug: string;
@@ -33,8 +34,8 @@ export default function ArticleDetailScreen({
         if (isMounted) {
           setArticle(data.article);
           setRelatedArticles(data.relatedArticles || []);
-          // Sync page title
-          document.title = `${data.article.title} | Eiren Law Office`;
+          // Sync full SEO metadata, canonical URL, Open Graph, and Article JSON-LD
+          applyArticleSeo(data.article);
         }
       } catch (err: any) {
         if (isMounted) {

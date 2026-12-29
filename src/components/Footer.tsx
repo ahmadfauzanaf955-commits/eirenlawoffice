@@ -13,7 +13,11 @@ interface FooterProps {
 }
 
 export default function Footer({ onNavigate, onOpenLegalModal }: FooterProps) {
-  const handleNav = (tab: NavigationTab) => {
+  const getTabHref = (tab: NavigationTab) => (tab === 'home' ? '/' : `/${tab}`);
+
+  const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, tab: NavigationTab) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
     onNavigate(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -25,12 +29,14 @@ export default function Footer({ onNavigate, onOpenLegalModal }: FooterProps) {
           {/* Column 1: Brand & Identity */}
           <div className="lg:col-span-4 flex flex-col justify-between">
             <div className="space-y-4">
-              <button
-                onClick={() => handleNav('home')}
-                className="text-left cursor-pointer focus:outline-none"
+              <a
+                href="/"
+                onClick={(e) => handleNav(e, 'home')}
+                className="inline-block text-left cursor-pointer focus:outline-none"
+                aria-label="Eiren Law Office Home"
               >
                 <EirenLogo />
-              </button>
+              </a>
               <p className="font-body-md text-body-md text-[#5e5e5e] max-w-sm">
                 Clear counsel. Commercial judgment. Reliable execution.
               </p>
@@ -59,12 +65,13 @@ export default function Footer({ onNavigate, onOpenLegalModal }: FooterProps) {
               ].map((item) => (
                 <li key={item.tab} className="flex items-center gap-2">
                   <span className="w-1 h-1 bg-[#b51c00] inline-block shrink-0"></span>
-                  <button
-                    onClick={() => handleNav(item.tab)}
+                  <a
+                    href={getTabHref(item.tab)}
+                    onClick={(e) => handleNav(e, item.tab)}
                     className="font-body-sm text-body-sm text-[#5e5e5e] hover:text-[#1b1b1b] transition-colors cursor-pointer text-left"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -86,12 +93,13 @@ export default function Footer({ onNavigate, onOpenLegalModal }: FooterProps) {
               ].map((name) => (
                 <li key={name} className="flex items-center gap-2">
                   <span className="w-1 h-1 bg-[#b51c00] inline-block shrink-0"></span>
-                  <button
-                    onClick={() => handleNav('practice-areas')}
+                  <a
+                    href="/practice-areas"
+                    onClick={(e) => handleNav(e, 'practice-areas')}
                     className="font-body-sm text-body-sm text-[#5e5e5e] hover:text-[#1b1b1b] transition-colors cursor-pointer text-left"
                   >
                     {name}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

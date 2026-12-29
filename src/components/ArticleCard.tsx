@@ -22,11 +22,21 @@ export default function ArticleCard({ article, onSelect }: ArticleCardProps) {
     }
   }, [article.publishedAt, article.createdAt]);
 
+  const articleHref = `/insights/${encodeURIComponent(article.slug)}`;
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onSelect(article);
+  };
+
   return (
-    <article
-      onClick={() => onSelect(article)}
-      className="group flex flex-col justify-between bg-white border border-[#eae7e7] shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer overflow-hidden relative"
-    >
+    <article className="group flex flex-col justify-between bg-white border border-[#eae7e7] shadow-xs hover:shadow-md transition-all duration-200 overflow-hidden relative">
+      <a
+        href={articleHref}
+        onClick={handleClick}
+        className="flex flex-col justify-between flex-1 cursor-pointer focus:outline-none"
+      >
       {/* Top red accent line on hover */}
       <div className="w-full h-1 bg-[#f0eded] absolute top-0 left-0 group-hover:bg-[#b51c00] transition-colors z-10"></div>
 
@@ -37,6 +47,8 @@ export default function ArticleCard({ article, onSelect }: ArticleCardProps) {
             <img
               src={article.coverImageUrl}
               alt={article.coverImageAlt || article.title}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover grayscale contrast-115 group-hover:grayscale-0 group-hover:scale-102 transition-all duration-300"
               referrerPolicy="no-referrer"
             />
@@ -85,6 +97,7 @@ export default function ArticleCard({ article, onSelect }: ArticleCardProps) {
           </span>
         </div>
       </div>
+      </a>
     </article>
   );
 }
